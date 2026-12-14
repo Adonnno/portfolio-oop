@@ -2,13 +2,15 @@
 
 1차 과제로 만든 포트폴리오의 **프로젝트 목록**을 JavaScript 객체로 다시 설계하고, 태그 필터를 추가했습니다.
 
+- 실행 페이지: https://adonnno.github.io/portfolio-oop/
+- 동작 확인 결과표: https://adonnno.github.io/portfolio-oop/test.html
 - 1차 저장소: https://github.com/Adonnno/Adonnno.github.io
 - 개선 전 코드: [`v1-before` 태그](https://github.com/Adonnno/portfolio-oop/tree/v1-before)
 - 개선 전후 비교: [v1-before...main](https://github.com/Adonnno/portfolio-oop/compare/v1-before...main)
 
 ## 실행 방법
 
-설치할 것은 없습니다. 저장소를 내려받아 브라우저로 파일을 엽니다.
+설치할 것은 없습니다. 위의 실행 페이지를 열거나, 저장소를 내려받아 브라우저로 파일을 엽니다.
 
 - `index.html`: 포트폴리오 페이지
 - `test.html`: 동작 확인 결과표
