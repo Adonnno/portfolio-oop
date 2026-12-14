@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>동작 확인</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 32px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    .pass { color: green; } .fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>동작 확인</h1>
+  <p id="summary"></p>
+  <table>
+    <thead><tr><th>구분</th><th>입력·요청</th><th>예상 결과</th><th>실제 결과</th><th>판정</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="tag-box" hidden></div>
+  <div id="list-box" hidden></div>
+
+  <script src="js/PortfolioItem.js"></script>
+  <script src="js/ItemCollection.js"></script>
+  <script src="js/TagFilter.js"></script>
+  <script src="js/ItemListView.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/test.js"></script>
+</body>
+</html>

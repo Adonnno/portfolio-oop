@@ -33,15 +33,11 @@ const ko = {
   'skills.tools': '도구',
 
   'projects.title': '프로젝트',
-  'projects.repo': '저장소 보기 ↗',
-  'projects.ohgood.tag': '데이터 청년캠퍼스 · 2023 · 팀 프로젝트',
-  'projects.ohgood.name': '언감생心',
-  'projects.ohgood.body': 'ChatGPT의 답변에서 언어 감수성을 분석하는 웹 서비스입니다. 장애 및 병력, 성과 가족, 사회적 신분, 출신, 욕설 등의 카테고리로 차별적이거나 불쾌감을 줄 수 있는 표현을 찾아 알려 줍니다.',
-  'projects.ohgood.p1': 'React 프론트엔드에서 OpenAI Chat Completions API로 질문 전송',
-  'projects.ohgood.p2': 'Python(pandas) 사전 매칭 기반 라벨링 스크립트로 학습 데이터셋 구축',
-  'projects.ohgood.p3': '카테고리별로 주의가 필요한 단어를 표시해 답변을 검토할 수 있도록 구성',
 
   'act.title': '활동 & 수상',
+  'act.capstone.tag': '수상 · 2026',
+  'act.capstone.name': 'G-앵커 캡스톤디자인 경진대회 — 대상',
+  'act.capstone.body': '2026학년도 2학기 한국외국어대학교 G-앵커 캡스톤디자인 경진대회에서 재봄(arfit)으로 대상을 수상했습니다.',
   'act.award.tag': '수상 · 2023',
   'act.award.name': '용인시 SW/AI 해커톤 — 장려상',
   'act.award.body': '2023 용인시 SW/AI 해커톤에서 장려상을 수상했습니다.',
@@ -53,6 +49,36 @@ const ko = {
   'contact.body': '프로젝트, 협업 등 어떤 이야기든 편하게 연락 주세요.',
 };
 
+// ----- 프로젝트 목록: 객체들을 만들고 연결한다 -----
+const projects = new ItemCollection();
+projectData.forEach((data) => {
+  try {
+    projects.add(new PortfolioItem(data));
+  } catch (error) {
+    // 잘못된 항목만 건너뛰고 나머지 페이지는 그대로 보여 준다.
+    console.error(`프로젝트 "${data.id}" 등록 실패: ${error.message}`);
+  }
+});
+
+const projectFilter = new TagFilter(projects.tags());
+
+const projectView = new ItemListView(
+  document.getElementById('project-tags'),
+  document.getElementById('project-list'),
+  (tag) => {
+    if (tag === null) projectFilter.clear();
+    else projectFilter.select(tag);
+    renderProjects();
+  },
+);
+
+function renderProjects() {
+  const lang = document.documentElement.lang;
+  projectView.renderTags(projects.tags(), projectFilter.selected, lang);
+  projectView.renderItems(projectFilter.apply(projects.all()), lang);
+}
+
+// ----- 언어 전환 -----
 const nodes = document.querySelectorAll('[data-i18n]');
 const en = {};
 nodes.forEach((el) => { en[el.dataset.i18n] = el.innerHTML; });
@@ -69,6 +95,7 @@ function setLang(lang) {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
   localStorage.setItem('lang', lang);
+  renderProjects();
 }
 
 document.querySelectorAll('.lang-toggle button').forEach((b) => {

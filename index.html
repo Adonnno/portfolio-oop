@@ -92,26 +92,18 @@
     <section id="projects" class="section wrap">
       <h2 data-i18n="projects.title">Projects</h2>
 
-      <article class="project featured">
-        <div class="project-head">
-          <span class="tag" data-i18n="projects.ohgood.tag">Data Youth Campus · 2023 · Team project</span>
-          <h3 data-i18n="projects.ohgood.name">Eongamsaengsim (언감생心)</h3>
-        </div>
-        <p data-i18n="projects.ohgood.body">A web app that checks ChatGPT's answers for language sensitivity. It flags expressions that may be discriminatory or offensive, grouped into categories such as disability &amp; medical history, gender &amp; family, social status, origin and profanity.</p>
-        <ul class="points">
-          <li data-i18n="projects.ohgood.p1">React front-end that sends questions to the OpenAI Chat Completions API</li>
-          <li data-i18n="projects.ohgood.p2">Built a labeled dataset with a Python (pandas) dictionary-matching labeling script</li>
-          <li data-i18n="projects.ohgood.p3">Shows flagged words by category so users can review the response</li>
-        </ul>
-        <ul class="chips small"><li>React</li><li>OpenAI API</li><li>Python</li><li>pandas</li><li>Jupyter</li></ul>
-        <a class="link" href="https://github.com/Adonnno/ohgoodproject" target="_blank" rel="noopener" data-i18n="projects.repo">View repository ↗</a>
-      </article>
-
+      <div id="project-tags" class="tag-filter"></div>
+      <div id="project-list" class="project-list"></div>
     </section>
 
     <section id="activities" class="section wrap">
       <h2 data-i18n="act.title">Activities &amp; Awards</h2>
       <ul class="timeline">
+        <li>
+          <span class="tag" data-i18n="act.capstone.tag">Award · 2026</span>
+          <h3 data-i18n="act.capstone.name">G-Anchor Capstone Design Competition — Grand Prize</h3>
+          <p data-i18n="act.capstone.body">Won the Grand Prize with Jaebom (arfit) at the Fall 2026 G-Anchor Capstone Design Competition at HUFS.</p>
+        </li>
         <li>
           <span class="tag" data-i18n="act.award.tag">Award · 2023</span>
           <h3 data-i18n="act.award.name">Yongin SW/AI Hackathon — Encouragement Award</h3>
@@ -139,6 +131,11 @@
     <p>© <span id="year"></span> Yegun Lee</p>
   </footer>
 
+  <script src="js/PortfolioItem.js"></script>
+  <script src="js/ItemCollection.js"></script>
+  <script src="js/TagFilter.js"></script>
+  <script src="js/ItemListView.js"></script>
+  <script src="js/data.js"></script>
   <script src="scripts.js"></script>
 </body>
 </html>
